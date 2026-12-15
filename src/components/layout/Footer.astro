@@ -1,0 +1,169 @@
+---
+import { FOOTER_COLUMNS } from '@data/navigation';
+import { FEATURED_AIRPORT } from '@data/airports';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/images/logos/mofa-logo.svg" alt="魔法上网" width="210" height="52" />
+      <p class="footer-desc">
+        <strong>mofaonline.blog｜魔法上网</strong> 围绕魔法上网基础知识、机场资料核验、线路协议技术、全平台客户端教程与故障排查而建，致力于提供真实、克制、可持续更新的跨境网络参考。
+      </p>
+      <div class="footer-featured-box">
+        <span class="gold-pill">全站唯一重点主推</span>
+        <p>边缘节点（EdgeNova）— 参考 IPLC 专线与 1x 倍率，建议下单前先选月付实测。</p>
+        <a href={FEATURED_AIRPORT.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-gold footer-cta">
+          前往边缘节点官网入口
+        </a>
+      </div>
+    </div>
+
+    {FOOTER_COLUMNS.map((col) => (
+      <div class="footer-col">
+        <h3>{col.title}</h3>
+        <ul>
+          {col.links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="disclaimer">
+      客观声明：本站收录的 12 家机场除「边缘节点」外均属正常收录；展示顺序不代表性能排名。跨境网络受运营商与国际海缆环境影响，本站不作任何“绝对稳定、永不跑路或百分百解锁”的承诺，所有套餐与价格请以各品牌官网实时结算页为准。
+    </p>
+    <div class="footer-meta">
+      <span>© 2026 mofaonline.blog｜魔法上网</span>
+      <div class="footer-utility-links">
+        <a href="/sitemap-index.xml">Sitemap</a>
+        <a href="/rss.xml">RSS</a>
+        <a href="/robots.txt">Robots</a>
+        <a href="/search/">站内搜索</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #090E1D;
+    color: #F5F4FA;
+    border-top: 1px solid rgba(117, 101, 217, 0.25);
+    padding-top: 64px;
+    padding-bottom: 36px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: 32px;
+  }
+
+  .footer-desc {
+    margin: 16px 0 20px;
+    color: #B9C2DF;
+    font-size: 0.92rem;
+  }
+
+  .footer-featured-box {
+    padding: 18px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(28, 36, 70, 0.8), rgba(16, 22, 43, 0.95));
+    border: 1px solid rgba(232, 201, 138, 0.35);
+  }
+
+  .footer-featured-box p {
+    margin: 10px 0 14px;
+    font-size: 0.88rem;
+    color: #D7DDF2;
+  }
+
+  .footer-cta {
+    width: 100%;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+
+  .footer-col h3 {
+    margin: 0 0 16px;
+    font-size: 1rem;
+    color: #63D5D0;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col a {
+    color: #B9C2DF;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+  }
+
+  .footer-col a:hover {
+    color: #FFFFFF;
+  }
+
+  .footer-bottom {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(117, 101, 217, 0.2);
+  }
+
+  .disclaimer {
+    margin: 0 0 16px;
+    font-size: 0.83rem;
+    color: #8F99BC;
+    line-height: 1.7;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: #B9C2DF;
+  }
+
+  .footer-utility-links {
+    display: flex;
+    gap: 16px;
+  }
+
+  .footer-utility-links a:hover {
+    color: #63D5D0;
+  }
+
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 1120px) {
+    .site-footer {
+      padding-bottom: 84px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

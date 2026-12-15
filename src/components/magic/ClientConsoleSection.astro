@@ -1,0 +1,124 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head">
+      <span class="arcane-pill">5.6 魔法客户端控制台</span>
+      <h2>悬浮设备与开源客户端矩阵</h2>
+      <p>全平台优先推荐使用开源、活跃维护且支持现代内核的客户端工具，远离来路不明的修改版软件。</p>
+    </div>
+
+    <div class="console-dock">
+      <a href="/tutorials/clash-verge-rev/" class="device-pod magic-card">
+        <div class="pod-header">
+          <span class="pod-os">Windows · macOS · Linux</span>
+          <span class="pod-crystal cyan"></span>
+        </div>
+        <h3>Clash Verge Rev</h3>
+        <p>基于 Mihomo 内核的跨平台主流桌面客户端，原生支持 TUN 虚拟网卡、规则覆写与定时订阅更新。</p>
+        <span class="pod-link">安装与 TUN 配置教程 →</span>
+      </a>
+
+      <a href="/tutorials/mihomo-and-singbox/" class="device-pod magic-card">
+        <div class="pod-header">
+          <span class="pod-os">现代内核 · Android</span>
+          <span class="pod-crystal purple"></span>
+        </div>
+        <h3>Mihomo & sing-box</h3>
+        <p>新一代高性能代理内核，完整支持 VLESS Reality、Hysteria 2 与安卓分应用精细代理。</p>
+        <span class="pod-link">内核与安卓配置教程 →</span>
+      </a>
+
+      <a href="/tutorials/shadowrocket-ios/" class="device-pod magic-card">
+        <div class="pod-header">
+          <span class="pod-os">iOS · iPadOS</span>
+          <span class="pod-crystal gold"></span>
+        </div>
+        <h3>Shadowrocket（小火箭）</h3>
+        <p>苹果移动端轻量化事实标准工具，支持扫码与 Safari 一键导入订阅、按需分流与低功耗后台。</p>
+        <span class="pod-link">iOS 下载与路由教程 →</span>
+      </a>
+
+      <a href="/tutorials/windows-macos-setup/" class="device-pod magic-card">
+        <div class="pod-header">
+          <span class="pod-os">新手快速上手</span>
+          <span class="pod-crystal blue"></span>
+        </div>
+        <h3>电脑从零连通指南</h3>
+        <p>10 分钟完成系统时间校准、导入订阅、规则模式切换以及终端命令行环境变量设置。</p>
+        <span class="pod-link">开始分步实操 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .console-dock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .device-pod {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pod-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pod-os {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: rgba(87, 159, 233, 0.16);
+    color: #9FD6F5;
+  }
+
+  .pod-crystal {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    transform: rotate(45deg);
+  }
+
+  .pod-crystal.cyan { background: #63D5D0; box-shadow: 0 0 12px #63D5D0; }
+  .pod-crystal.purple { background: #7565D9; box-shadow: 0 0 12px #7565D9; }
+  .pod-crystal.gold { background: #E8C98A; box-shadow: 0 0 12px #E8C98A; }
+  .pod-crystal.blue { background: #579FE9; box-shadow: 0 0 12px #579FE9; }
+
+  .device-pod h3 {
+    margin: 4px 0 0;
+    font-size: 1.15rem;
+  }
+
+  .device-pod p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-light-muted);
+  }
+
+  .pod-link {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--energy-cyan);
+  }
+
+  @media (max-width: 1060px) {
+    .console-dock {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .console-dock {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

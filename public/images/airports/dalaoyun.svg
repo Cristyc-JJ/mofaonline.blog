@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="大佬云 品牌徽标">
+  <defs>
+    <linearGradient id="g" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#E8C98A"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#10162B"/>
+  <rect x="3" y="3" width="114" height="114" rx="25" stroke="url(#g)" stroke-width="1.5" stroke-opacity="0.45"/>
+  <path d="M26 78 L34 38 L50 56 L60 28 L70 56 L86 38 L94 78 Z" fill="url(#g)" fill-opacity="0.2" stroke="url(#g)" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="60" y="65" text-anchor="middle" fill="#F5F4FA" font-family="'Inter', 'PingFang SC', sans-serif" font-size="24" font-weight="800" letter-spacing="1">DL</text>
+  <text x="60" y="109" text-anchor="middle" fill="#7565D9" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8">大佬云</text>
+</svg>

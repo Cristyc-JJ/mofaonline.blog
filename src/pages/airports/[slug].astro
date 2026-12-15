@@ -1,0 +1,446 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/seo/Breadcrumb.astro';
+import { AIRPORTS, type AirportProfile } from '@data/airports';
+
+export function getStaticPaths() {
+  return AIRPORTS.map((airport) => ({
+    params: { slug: airport.slug },
+    props: { airport },
+  }));
+}
+
+interface Props {
+  airport: AirportProfile;
+}
+
+const { airport } = Astro.props;
+
+const profileFaq = [
+  {
+    q: `${airport.nameZh}目前有哪些参考协议支持？`,
+    a: `根据当前参考资料线索，${airport.nameZh}支持 ${airport.protocols.join('、')} 协议，建议使用 Clash Verge Rev、Shadowrocket 或 sing-box 等主流客户端导入订阅。`,
+  },
+  {
+    q: `购买${airport.nameZh}前需要注意什么？`,
+    a: `目前该品牌资料状态为「${airport.verificationStatus}」，所有实时套餐价格、流量配额与优惠码（参考：${airport.promoCode}）请以官网结算页为准，首次使用建议先选月付测试。`,
+  },
+  {
+    q: `${airport.nameZh}适合哪些使用场景？`,
+    a: `结合其参考定位（${airport.positioning}），主要适用于 ${airport.scenarios.join('、')} 等常规跨境网络需求。`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: profileFaq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${airport.nameZh}${airport.nameEn !== '官方未公开正式英文名' ? `（${airport.nameEn}）` : ''}品牌档案与套餐资料｜魔法上网`}
+  description={`${airport.nameZh}完整品牌档案：${airport.lineType}，${airport.monthlyPlan}，支持 ${airport.protocols.join('/')}，含优惠码线索、客户端兼容与客观核验记录。`}
+  theme="dark"
+  scene={airport.id === 'edgenova' ? 'edgenova' : 'profile'}
+  jsonLd={jsonLd}
+>
+  <section class="profile-hero">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { label: '首页', href: '/' },
+          { label: '机场推荐', href: '/airports/' },
+          { label: airport.nameZh },
+        ]}
+      />
+
+      <div class={`profile-head-card ${airport.isFeatured ? 'featured-gold-card' : 'magic-card'}`}>
+        <div class="head-left">
+          <img src={airport.logo} alt={`${airport.nameZh} Logo`} width="88" height="88" />
+          <div>
+            <div class="badge-row">
+              <span class="arcane-pill">档案编号 {airport.order}</span>
+              {airport.isFeatured ? (
+                <span class="gold-pill">全站唯一重点主推</span>
+              ) : (
+                <span class="normal-pill">正常收录品牌</span>
+              )}
+              <span class="status-pill">{airport.verificationStatus}</span>
+            </div>
+            <h1>
+              {airport.nameZh}
+              {airport.nameEn !== '官方未公开正式英文名' && `（${airport.nameEn}）`}
+            </h1>
+            <p class="head-summary">{airport.summary}</p>
+          </div>
+        </div>
+
+        <div class="head-cta">
+          <a
+            href={airport.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class={`btn ${airport.isFeatured ? 'btn-gold' : 'btn-primary'}`}
+          >
+            前往{airport.nameZh}官网注册
+          </a>
+          <a href="/tutorials/" class="btn btn-ghost">查看客户端配置教程</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container profile-grid">
+      <div class="profile-main">
+        <!-- 完整 28 项数据库字段 -->
+        <section class="magic-card block-card">
+          <h2>品牌基础资料与核验字段（28 项完整档案）</h2>
+          <dl class="full-specs">
+            <div><dt>01. 中文品牌名称</dt><dd>{airport.nameZh}</dd></div>
+            <div><dt>02. 英文品牌名称</dt><dd>{airport.nameEn}</dd></div>
+            <div><dt>03. 品牌定位</dt><dd>{airport.positioning}</dd></div>
+            <div><dt>04. 线路类型</dt><dd>{airport.lineType}</dd></div>
+            <div><dt>05. 节点地区</dt><dd>{airport.regions.join('、')}</dd></div>
+            <div><dt>06. 节点数量</dt><dd>{airport.nodeCount}</dd></div>
+            <div><dt>07. 流量倍率</dt><dd>{airport.multiplier}</dd></div>
+            <div><dt>08. 月付套餐</dt><dd>{airport.monthlyPlan}</dd></div>
+            <div><dt>09. 季付套餐</dt><dd>{airport.quarterlyPlan}</dd></div>
+            <div><dt>10. 半年付套餐</dt><dd>{airport.semiAnnualPlan}</dd></div>
+            <div><dt>11. 年付套餐</dt><dd>{airport.annualPlan}</dd></div>
+            <div><dt>12. 一次性流量套餐</dt><dd>{airport.oneTimePlan}</dd></div>
+            <div><dt>13. 协议类型</dt><dd>{airport.protocols.join('、')}</dd></div>
+            <div><dt>14. 支持客户端</dt><dd>{airport.clients.join('、')}</dd></div>
+            <div><dt>15. 设备并发数量</dt><dd>{airport.deviceLimit}</dd></div>
+            <div><dt>16. AI 工具兼容信息</dt><dd>{airport.aiSupport}</dd></div>
+            <div><dt>17. 流媒体兼容信息</dt><dd>{airport.streamingSupport}</dd></div>
+            <div><dt>18. 参考优惠码</dt><dd class="mono gold-text">{airport.promoCode}</dd></div>
+            <div><dt>19. 试用情况</dt><dd>{airport.trialPolicy}</dd></div>
+            <div><dt>20. 退款规则</dt><dd>{airport.refundPolicy}</dd></div>
+            <div><dt>21. 客服方式</dt><dd>{airport.supportChannel}</dd></div>
+            <div><dt>22. 资料来源</dt><dd>{airport.source}</dd></div>
+            <div><dt>23. 最后核验时间</dt><dd>{airport.lastVerified}</dd></div>
+            <div><dt>24. 核验状态</dt><dd>{airport.verificationStatus}</dd></div>
+          </dl>
+        </section>
+
+        <!-- 深度分析 -->
+        <section class="magic-card block-card">
+          <h2>线路架构、服务特点与分析重点</h2>
+          <p><strong>核心分析角度：</strong>{airport.profileFocus}</p>
+          <ul>
+            {airport.features.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
+
+          {airport.id === 'edgenova' && (
+            <div class="edgenova-deep-note">
+              <h3>边缘节点 EdgeNova 专项核验说明</h3>
+              <p>
+                在整理历史参考资料时，边缘节点的年付套餐曾出现过 <strong>¥89</strong> 与 <strong>¥98</strong> 两种不同时期的价格记录，一次性流量包也曾存在多档不同规格。为避免误导读者，本站不将不同时期的快照混合展示，建议你在点击注册入口进入官方控制台后，直接以实时套餐列表与结算页为准，并可尝试核验参考优惠码 <code>xk808</code>。
+              </p>
+              <p>
+                在订阅配置方面，边缘节点支持 V2Ray、Trojan 与 Shadowsocks 协议，推荐搭配 <a href="/tutorials/clash-verge-rev/">Clash Verge Rev</a>（Windows/macOS）或 <a href="/tutorials/shadowrocket-ios/">Shadowrocket</a>（iOS）使用，并开启规则模式以保持国内业务直连。
+              </p>
+            </div>
+          )}
+        </section>
+
+        <!-- 优势与局限 -->
+        <section class="magic-card block-card two-col-card">
+          <div>
+            <h2>参考优势</h2>
+            <ul>
+              {airport.pros.map((p) => (
+                <li>✦ {p}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>已知局限与注意事项</h2>
+            <ul>
+              {airport.limitations.map((l) => (
+                <li>• {l}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="magic-card block-card">
+          <h2>{airport.nameZh}常见问题 FAQ</h2>
+          <div class="faq-stack">
+            {profileFaq.map((item) => (
+              <details class="faq-item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <aside class="profile-side">
+        <div class="magic-card side-box">
+          <h3>适合的使用场景</h3>
+          <ul>
+            {airport.scenarios.map((s) => (
+              <li>✓ {s}</li>
+            ))}
+          </ul>
+          <a
+            href={airport.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class={`btn ${airport.isFeatured ? 'btn-gold' : 'btn-primary'} full-btn`}
+          >
+            进入官网查看实时套餐
+          </a>
+        </div>
+
+        <div class="magic-card side-box">
+          <h3>更新与核验记录</h3>
+          <p class="side-meta">核验日期：{airport.lastVerified}</p>
+          <p class="side-meta">当前状态：{airport.verificationStatus}</p>
+          <p class="side-meta">返回 <a href="/airports/" class="link-cyan">12 家机场筛选目录 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .profile-hero {
+    padding-top: clamp(28px, 4vw, 48px);
+  }
+
+  .profile-head-card {
+    padding: clamp(22px, 4vw, 36px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .head-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 740px;
+  }
+
+  .head-left img {
+    border-radius: 22px;
+    flex-shrink: 0;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .normal-pill,
+  .status-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background: rgba(117, 101, 217, 0.2);
+    color: #D5D9EE;
+  }
+
+  .profile-head-card h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+  }
+
+  .head-summary {
+    margin: 0;
+    color: #CBD3EC;
+  }
+
+  .head-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 220px;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .block-card {
+    padding: clamp(22px, 3.5vw, 32px);
+  }
+
+  .block-card h2 {
+    margin: 0 0 18px;
+    font-size: 1.35rem;
+  }
+
+  .full-specs {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .full-specs > div {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(10, 14, 30, 0.45);
+    border: 1px solid rgba(117, 101, 217, 0.2);
+  }
+
+  .full-specs dt {
+    font-size: 0.76rem;
+    color: #9DA9CE;
+    margin-bottom: 4px;
+  }
+
+  .full-specs dd {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #F5F4FA;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .gold-text {
+    color: #E8C98A !important;
+  }
+
+  .edgenova-deep-note {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(232, 201, 138, 0.08);
+    border: 1px solid rgba(232, 201, 138, 0.35);
+  }
+
+  .edgenova-deep-note h3 {
+    margin: 0 0 10px;
+    color: #E8C98A;
+  }
+
+  .edgenova-deep-note a {
+    color: #63D5D0;
+    text-decoration: underline;
+  }
+
+  .two-col-card {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(10, 14, 30, 0.45);
+    border: 1px solid rgba(117, 101, 217, 0.22);
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .faq-item p {
+    margin: 10px 0 0;
+    color: #CBD3EC;
+    font-size: 0.9rem;
+  }
+
+  .profile-side {
+    position: sticky;
+    top: 94px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .side-box {
+    padding: 22px;
+  }
+
+  .side-box h3 {
+    margin: 0 0 12px;
+    font-size: 1.08rem;
+  }
+
+  .side-box ul {
+    padding-left: 0;
+    list-style: none;
+    margin: 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #CBD3EC;
+  }
+
+  .full-btn {
+    width: 100%;
+  }
+
+  .side-meta {
+    margin: 0 0 8px;
+    font-size: 0.86rem;
+    color: #B9C2DF;
+  }
+
+  .link-cyan {
+    color: #63D5D0;
+    font-weight: 600;
+  }
+
+  @media (max-width: 980px) {
+    .profile-grid,
+    .two-col-card {
+      grid-template-columns: 1fr;
+    }
+    .profile-side {
+      position: static;
+    }
+    .head-left {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .full-specs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

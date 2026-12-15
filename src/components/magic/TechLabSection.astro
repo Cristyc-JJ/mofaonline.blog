@@ -1,0 +1,163 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head">
+      <span class="arcane-pill">5.5 魔法技术实验室</span>
+      <h2>未来实验室与魔导网络控制台</h2>
+      <p>点击切换控制台模块，直达代理协议、专线架构、DNS 防泄漏与连接故障排查实验室。</p>
+    </div>
+
+    <div class="lab-console magic-card">
+      <div class="lab-visual">
+        <picture>
+          <source srcset="/images/technology/magic-network-console.webp" type="image/webp" />
+          <img
+            src="/images/technology/magic-network-console.jpg"
+            alt="未来魔法网络控制台 3D 全息节点立方体"
+            width="1024"
+            height="576"
+            loading="lazy"
+          />
+        </picture>
+        <div class="lab-overlay">
+          <span class="gold-pill">工程视角 · 非虚构指标</span>
+          <p>所有协议与线路分析均基于公开 RFC 标准及主流开源内核行为。</p>
+        </div>
+      </div>
+
+      <div class="lab-interactive">
+        <div class="lab-tabs" role="tablist" aria-label="技术实验室模块">
+          <button type="button" class="lab-tab is-active" data-tab="protocols">协议解析</button>
+          <button type="button" class="lab-tab" data-tab="lines">网络线路</button>
+          <button type="button" class="lab-tab" data-tab="dns">DNS 与 TUN</button>
+          <button type="button" class="lab-tab" data-tab="fix">故障排查</button>
+        </div>
+
+        <div class="lab-panel is-active" id="panel-protocols">
+          <h3>VLESS / Trojan / Shadowsocks / Hysteria 2</h3>
+          <p>在 IPLC/IEPL 专线隧道中，Shadowsocks 与 Trojan 兼顾极低功耗与全平台兼容；在存在丢包的公网直连环境下，VLESS Reality 与基于 QUIC 的 Hysteria 2 抗干扰更强。</p>
+          <a href="/tech/proxy-protocols/" class="btn btn-primary">进入协议对比百科 →</a>
+        </div>
+
+        <div class="lab-panel" id="panel-lines" hidden>
+          <h3>IPLC、IEPL 专线与 BGP 三网优化</h3>
+          <p>IPLC（国际私有电路）与 IEPL（国际以太网专线）绕过晚高峰拥堵的公网国际出口；搭配国内多地 BGP 入口，能为电信、联通、移动宽带提供更平稳的第一跳接入。</p>
+          <a href="/tech/iplc-vs-iepl/" class="btn btn-primary">查看线路技术详解 →</a>
+        </div>
+
+        <div class="lab-panel" id="panel-dns" hidden>
+          <h3>Fake-IP 防泄漏、TUN 虚拟网卡与规则集</h3>
+          <p>开启 Fake-IP 模式能消除本地 DNS 泄漏并加快首屏解析；配合 TUN 服务模式，让终端 CLI、Git、Docker 与桌面 AI 工具全部受分流规则精准接管。</p>
+          <a href="/tech/dns-tun-and-rules/" class="btn btn-primary">阅读 DNS 与 TUN 详解 →</a>
+        </div>
+
+        <div class="lab-panel" id="panel-fix" hidden>
+          <h3>订阅导入失败、Timeout 与 AI 403 诊断</h3>
+          <p>按“系统时间校准 → 订阅格式核对 → 规则模式检查 → DNS/TUN 排错”四步定位根因，快速解决端口 7890 占用、退出断网与 AI 地区受限。</p>
+          <a href="/troubleshooting/" class="btn btn-primary">进入故障排查实验室 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.lab-tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.lab-panel'));
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      const target = `panel-${tab.dataset.tab}`;
+      panels.forEach((p) => {
+        const match = p.id === target;
+        p.hidden = !match;
+        p.classList.toggle('is-active', match);
+      });
+    });
+  });
+</script>
+
+<style>
+  .lab-console {
+    padding: clamp(20px, 3.5vw, 34px);
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .lab-visual {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(99, 213, 208, 0.3);
+  }
+
+  .lab-visual img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .lab-overlay {
+    padding: 14px 16px;
+    background: linear-gradient(180deg, rgba(10, 14, 32, 0.72), rgba(10, 14, 32, 0.96));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--text-light-muted);
+  }
+
+  .lab-overlay p { margin: 0; }
+
+  .lab-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .lab-tab {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(117, 101, 217, 0.32);
+    background: rgba(16, 22, 43, 0.7);
+    color: var(--text-light-muted);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .lab-tab.is-active,
+  .lab-tab:hover {
+    background: rgba(99, 213, 208, 0.18);
+    border-color: var(--energy-cyan);
+    color: #FFFFFF;
+  }
+
+  .lab-panel {
+    padding: 24px;
+    border-radius: 22px;
+    background: rgba(10, 14, 32, 0.56);
+    border: 1px solid rgba(117, 101, 217, 0.24);
+  }
+
+  .lab-panel h3 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+  }
+
+  .lab-panel p {
+    margin: 0 0 20px;
+    color: var(--text-light-muted);
+  }
+
+  @media (max-width: 960px) {
+    .lab-console {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

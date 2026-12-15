@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/seo/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="全站搜索｜魔法上网"
+  description="使用 Pagefind 静态全文检索快速查找魔法上网指南、12 家机场档案、客户端教程、网络技术与常见问题。"
+  theme="dark"
+  noindex={true}
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '全站搜索' }]} />
+      <span class="arcane-pill">Pagefind 全文索引</span>
+      <h1>魔法上网全站知识检索</h1>
+      <p>输入机场名称、协议（如 VLESS、IPLC）、客户端（如 Clash Verge Rev）或报错关键词即可瞬时检索。</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="magic-card search-shell">
+        <div id="search"></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.PagefindUI) {
+      new window.PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '搜索机场、教程、协议或故障关键词...',
+          zero_results: '未找到与 [SEARCH_TERM] 相关的内容，请尝试更换关键词。',
+        },
+      });
+    }
+  });
+</script>
+
+<style>
+  .page-banner {
+    padding-block: clamp(32px, 5vw, 52px);
+    border-bottom: 1px solid rgba(117, 101, 217, 0.22);
+  }
+  .page-banner h1 { margin: 14px 0 10px; font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
+  .page-banner p { margin: 0; color: #CBD3EC; }
+  .search-shell {
+    padding: clamp(20px, 4vw, 34px);
+    --pagefind-ui-primary: #63D5D0;
+    --pagefind-ui-text: #F5F4FA;
+    --pagefind-ui-background: #10162B;
+    --pagefind-ui-border: rgba(117, 101, 217, 0.35);
+    --pagefind-ui-tag: #1C254B;
+  }
+</style>

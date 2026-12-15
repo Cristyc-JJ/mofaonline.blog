@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CommercialBanner from '@components/airport/CommercialBanner.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('tutorials');
+---
+
+<BaseLayout
+  title="魔法上网客户端教程：Clash Verge Rev、Shadowrocket 与 sing-box｜魔法上网"
+  description="全平台魔法上网客户端与机场订阅导入教程：涵盖 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 及 Windows/macOS/iOS/Android 设置步骤。"
+  theme="dark"
+  scene="tutorials"
+>
+  <CommercialBanner
+    sectionLabel="机场订阅与全平台客户端教程"
+    title="魔法上网客户端与订阅配置教程"
+    description="选好机场服务（如边缘节点 EdgeNova）后，按照以下开源客户端教程即可 10 分钟完成全平台订阅导入。"
+  />
+
+  <section class="section-pad">
+    <div class="container hub-grid">
+      {articles.map((post) => (
+        <a href={`/tutorials/${post.id}/`} class="magic-card hub-card">
+          <span class="hub-cat">{post.data.category}</span>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+          <div class="hub-meta">
+            <span>{post.data.readingTime}</span>
+            <span>更新于 {post.data.updatedAt}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .hub-card { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-cat { font-size: 0.78rem; font-weight: 700; color: var(--energy-cyan); }
+  .hub-card h2 { margin: 0; font-size: 1.22rem; }
+  .hub-card p { margin: 0; color: var(--text-light-muted); font-size: 0.94rem; }
+  .hub-meta { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #9DA9CE; }
+  @media (max-width: 768px) { .hub-grid { grid-template-columns: 1fr; } }
+</style>

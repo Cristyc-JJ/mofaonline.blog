@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CommercialBanner from '@components/airport/CommercialBanner.astro';
+import { getCollection } from 'astro:content';
+
+const rawGuides = await getCollection('guides');
+const priorityOrder = [
+  'how-to-choose-airport',
+  'airport-pricing-and-multiplier',
+  'ai-and-streaming-guide',
+  'common-myths',
+  'what-is-mofaonline',
+];
+const articles = [...rawGuides].sort(
+  (a, b) => priorityOrder.indexOf(a.id) - priorityOrder.indexOf(b.id)
+);
+---
+
+<BaseLayout
+  title="魔法上网指南与机场购买选型库｜魔法上网"
+  description="魔法上网指南与购买决策库：优先汇总机场选择方法论、套餐价格与流量倍率对比、AI/流媒体分流策略及魔法上网基础知识。"
+  theme="dark"
+  scene="guides"
+>
+  <CommercialBanner
+    sectionLabel="魔法上网机场推荐与购买指南"
+    title="机场购买指南与魔法上网知识库"
+    description="先看机场选型方法、套餐价格与倍率对比，再结合入门原理完成适合自己的网络配置。"
+  />
+
+  <section class="section-pad">
+    <div class="container hub-grid">
+      {articles.map((post) => (
+        <a href={`/guides/${post.id}/`} class="magic-card hub-card">
+          <span class="hub-cat">{post.data.category}</span>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+          <div class="hub-meta">
+            <span>{post.data.readingTime}</span>
+            <span>更新于 {post.data.updatedAt}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .hub-card { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-cat { font-size: 0.78rem; font-weight: 700; color: var(--energy-cyan); }
+  .hub-card h2 { margin: 0; font-size: 1.22rem; }
+  .hub-card p { margin: 0; color: var(--text-light-muted); font-size: 0.94rem; }
+  .hub-meta { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #9DA9CE; }
+  @media (max-width: 768px) { .hub-grid { grid-template-columns: 1fr; } }
+</style>

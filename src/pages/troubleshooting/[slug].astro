@@ -1,0 +1,30 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('troubleshooting');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.description}
+  category="故障实验室"
+  sectionHref="/troubleshooting/"
+  updatedAt={post.data.updatedAt}
+  author={post.data.author}
+  readingTime={post.data.readingTime}
+  headings={headings}
+  faq={post.data.faq}
+  relatedLinks={post.data.relatedLinks}
+>
+  <Content />
+</ArticleLayout>

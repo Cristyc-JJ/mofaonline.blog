@@ -1,0 +1,379 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '@components/seo/Breadcrumb.astro';
+import { FEATURED_AIRPORT } from '@data/airports';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  sectionHref: string;
+  updatedAt: string;
+  author: string;
+  readingTime: string;
+  headings: Heading[];
+  faq?: { q: string; a: string }[];
+  relatedLinks?: { label: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  category,
+  sectionHref,
+  updatedAt,
+  author,
+  readingTime,
+  headings,
+  faq = [],
+  relatedLinks = [],
+} = Astro.props;
+
+const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: updatedAt,
+  datePublished: updatedAt,
+  inLanguage: 'zh-CN',
+  author: { '@type': 'Organization', name: author },
+  publisher: { '@type': 'Organization', name: '魔法上网', url: 'https://mofaonline.blog' },
+};
+
+const faqSchema =
+  faq.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      }
+    : null;
+
+const schemas = faqSchema ? [articleSchema, faqSchema] : articleSchema;
+---
+
+<BaseLayout
+  title={`${title}｜魔法上网`}
+  description={description}
+  theme="dark"
+  scene="guides"
+  ogType="article"
+  updatedTime={updatedAt}
+  jsonLd={schemas}
+>
+  <section class="article-hero">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { label: '首页', href: '/' },
+          { label: category, href: sectionHref },
+          { label: title },
+        ]}
+      />
+      <span class="arcane-pill">{category}</span>
+      <h1>{title}</h1>
+      <p class="article-lead">{description}</p>
+      <div class="article-meta">
+        <span>编辑：{author}</span>
+        <span>•</span>
+        <span>最后更新：{updatedAt}</span>
+        <span>•</span>
+        <span>预计阅读：{readingTime}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container article-layout">
+      <article class="article-content magic-card">
+        <div class="prose">
+          <slot />
+        </div>
+
+        {faq.length > 0 && (
+          <section class="article-faq">
+            <h2>本文常见问题解答</h2>
+            <div class="faq-stack">
+              {faq.map((item) => (
+                <details class="faq-item">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section class="related-box">
+          <h2>机场推荐与延伸阅读</h2>
+          <div class="related-grid">
+            <a href="/airports/" class="related-link is-highlight">
+              <span>12 家魔法上网机场推荐目录</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="/airports/edgenova/" class="related-link is-highlight">
+              <span>边缘节点 EdgeNova 深度档案</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            {relatedLinks.map((link) => (
+              <a href={link.href} class="related-link">
+                <span>{link.label}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </article>
+
+      <aside class="article-sidebar">
+        <div class="featured-gold-card sidebar-promo">
+          <span class="gold-pill">全站唯一重点主推</span>
+          <h3>边缘节点 EdgeNova</h3>
+          <p>参考 IPLC 专线与 1x 倍率，支持不限同时在线设备。建议首次购买先选月付实测。</p>
+          <div class="promo-actions">
+            <a
+              href={FEATURED_AIRPORT.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="btn btn-gold btn-sm"
+            >
+              查看边缘节点套餐
+            </a>
+            <a href="/airports/edgenova/" class="btn btn-ghost btn-sm">查看深度评测</a>
+          </div>
+        </div>
+
+        {tocItems.length > 0 && (
+          <div class="magic-card toc-card">
+            <h2 class="sidebar-title">文章导航目录</h2>
+            <nav aria-label="文章目录">
+              <ul class="toc-list">
+                {tocItems.map((h) => (
+                  <li class={`toc-depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-hero {
+    padding-block: clamp(32px, 4.5vw, 54px);
+    border-bottom: 1px solid rgba(117, 101, 217, 0.24);
+  }
+
+  .article-hero h1 {
+    font-size: clamp(1.7rem, 3.3vw, 2.55rem);
+    line-height: 1.26;
+    margin: 14px 0 12px;
+    max-width: 26ch;
+  }
+
+  .article-lead {
+    color: var(--text-light-muted);
+    font-size: 1.03rem;
+    max-width: 68ch;
+    margin: 0 0 16px;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: #9DA9CE;
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .article-content {
+    padding: clamp(22px, 4vw, 42px);
+    background: rgba(14, 20, 44, 0.86);
+    color: #F5F4FA;
+  }
+
+  .article-content:hover {
+    transform: none;
+  }
+
+  .article-content :global(a) {
+    color: var(--energy-cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-content :global(strong) {
+    color: #FFFFFF;
+  }
+
+  .article-sidebar {
+    position: sticky;
+    top: 94px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .toc-card {
+    padding: 22px;
+  }
+
+  .toc-card:hover {
+    transform: none;
+  }
+
+  .sidebar-title {
+    margin: 0 0 12px;
+    font-size: 1.02rem;
+    color: var(--energy-cyan);
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.87rem;
+    color: var(--text-light-muted);
+  }
+
+  .toc-depth-3 {
+    padding-left: 14px;
+    font-size: 0.83rem;
+    color: #9DA9CE;
+  }
+
+  .toc-list a:hover {
+    color: var(--energy-cyan);
+  }
+
+  .sidebar-promo {
+    padding: 22px;
+  }
+
+  .sidebar-promo h3 {
+    margin: 10px 0 8px;
+    font-size: 1.15rem;
+  }
+
+  .sidebar-promo p {
+    margin: 0 0 16px;
+    font-size: 0.86rem;
+    color: #CBD3EC;
+  }
+
+  .promo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-sm {
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    width: 100%;
+  }
+
+  .article-faq {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(117, 101, 217, 0.24);
+  }
+
+  .faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .faq-item {
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: rgba(10, 14, 32, 0.56);
+    border: 1px solid rgba(117, 101, 217, 0.24);
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    margin: 10px 0 0;
+    color: var(--text-light-muted);
+    font-size: 0.94rem;
+  }
+
+  .related-box {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(117, 101, 217, 0.24);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .related-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(10, 14, 32, 0.56);
+    border: 1px solid rgba(117, 101, 217, 0.24);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #F5F4FA !important;
+    text-decoration: none !important;
+  }
+
+  .related-link.is-highlight {
+    border-color: rgba(232, 201, 138, 0.45);
+    color: var(--starlight-gold) !important;
+  }
+
+  .related-link:hover {
+    border-color: var(--energy-cyan);
+    color: var(--energy-cyan) !important;
+  }
+
+  @media (max-width: 980px) {
+    .article-layout { grid-template-columns: 1fr; }
+    .article-sidebar { position: static; }
+  }
+
+  @media (max-width: 600px) {
+    .related-grid { grid-template-columns: 1fr; }
+  }
+</style>

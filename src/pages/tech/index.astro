@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CommercialBanner from '@components/airport/CommercialBanner.astro';
+import GlobalStarMapSection from '@components/magic/GlobalStarMapSection.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('tech');
+---
+
+<BaseLayout
+  title="魔法上网网络技术：IPLC、IEPL、BGP 与代理协议解析｜魔法上网"
+  description="魔法上网网络技术百科：结合 12 家机场线路特征，深入解析 IPLC 与 IEPL 专线区别、VLESS/Trojan/SS/Hysteria 2 协议对比与 DNS/TUN 分流原理。"
+  theme="tech"
+  scene="tech"
+>
+  <CommercialBanner
+    sectionLabel="网络技术百科 · 线路与协议选型"
+    title="读懂 IPLC、IEPL 专线与主流代理协议"
+    description="理解专线与中转的技术差异，能帮你更理性地对比 12 家收录机场与边缘节点（EdgeNova）的套餐价值。"
+  />
+
+  <GlobalStarMapSection />
+
+  <section class="section-pad">
+    <div class="container tech-grid">
+      {articles.map((post) => (
+        <a href={`/tech/${post.id}/`} class="magic-card tech-card">
+          <span class="hub-cat">{post.data.category}</span>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+          <div class="hub-meta">
+            <span>{post.data.readingTime}</span>
+            <span>更新于 {post.data.updatedAt}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .tech-card { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-cat { font-size: 0.78rem; font-weight: 700; color: var(--energy-cyan); }
+  .tech-card h2 { margin: 0; font-size: 1.22rem; }
+  .tech-card p { margin: 0; color: var(--text-light-muted); font-size: 0.94rem; }
+  .hub-meta { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #9DA9CE; }
+  @media (max-width: 768px) { .tech-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,43 @@
+---
+import '@styles/global.css';
+import SeoHead, { type SeoProps } from '@components/seo/SeoHead.astro';
+import Header from '@components/navigation/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import CosmosBackground from '@components/effects/CosmosBackground.astro';
+import FloatingSidebar from '@components/navigation/FloatingSidebar.astro';
+
+export type SceneType =
+  | 'home'
+  | 'guides'
+  | 'airports'
+  | 'profile'
+  | 'edgenova'
+  | 'tech'
+  | 'tutorials'
+  | 'troubleshooting'
+  | 'faq';
+
+interface Props extends SeoProps {
+  theme?: 'dark' | 'tech';
+  scene?: SceneType;
+}
+
+const { theme = 'dark', scene = 'home', ...seoProps } = Astro.props;
+const isSubtleCosmos = scene !== 'home';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SeoHead {...seoProps} />
+  </head>
+  <body class={`theme-${theme}`} data-scene={scene}>
+    <CosmosBackground subtle={isSubtleCosmos} />
+    <Header />
+    <FloatingSidebar />
+    <main id="main-content" class="site-main" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

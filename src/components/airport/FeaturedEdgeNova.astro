@@ -1,0 +1,268 @@
+---
+import { FEATURED_AIRPORT } from '@data/airports';
+---
+
+<section id="edgenova" class="section-pad">
+  <div class="container">
+    <div class="featured-gold-card sanctuary-wrap">
+      <div class="sanctuary-aura" aria-hidden="true"></div>
+      <div class="sanctuary-grid">
+        <div class="sanctuary-main">
+          <div class="brand-header">
+            <div class="crest-orbit">
+              <div class="crest-ring slow-spin" aria-hidden="true"></div>
+              <img src={FEATURED_AIRPORT.logo} alt="边缘节点 EdgeNova Logo" width="84" height="84" class="brand-logo" />
+            </div>
+            <div>
+              <span class="gold-pill">星际网络核心 · EdgeNova｜全站唯一重点主推</span>
+              <h2>边缘节点（EdgeNova）重点推荐</h2>
+              <p class="brand-pos">{FEATURED_AIRPORT.positioning}</p>
+            </div>
+          </div>
+
+          <p class="sanctuary-desc">{FEATURED_AIRPORT.summary}</p>
+
+          <div class="spec-pills">
+            <div class="spec-box">
+              <span class="spec-k">参考线路</span>
+              <span class="spec-v">{FEATURED_AIRPORT.lineType}</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-k">参考月付套餐</span>
+              <span class="spec-v">{FEATURED_AIRPORT.monthlyPlan}</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-k">参考流量倍率</span>
+              <span class="spec-v">{FEATURED_AIRPORT.multiplier}</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-k">设备并发政策</span>
+              <span class="spec-v">{FEATURED_AIRPORT.deviceLimit}</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-k">协议与客户端</span>
+              <span class="spec-v">{FEATURED_AIRPORT.protocols.join(' / ')}</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-k">参考优惠码</span>
+              <span class="spec-v mono">xk808</span>
+            </div>
+          </div>
+
+          <div class="region-line">
+            <strong>参考节点地区：</strong>
+            <span>{FEATURED_AIRPORT.regions.join('、')}</span>
+          </div>
+
+          <div class="verification-note">
+            <strong>真实核验说明：</strong>历史资料中年付曾出现 ¥89 与 ¥98 两种记录，一次性流量包亦有不同规格版本。本站不将未核实价格包装为官方实时承诺，点击下方官网入口可核对最新套餐，建议首次使用先选月付测试。
+          </div>
+
+          <div class="sanctuary-actions">
+            <a href="/airports/edgenova/" class="btn btn-ghost">查看边缘节点完整档案</a>
+            <a
+              href={FEATURED_AIRPORT.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="btn btn-gold"
+            >
+              立即前往边缘节点官网
+            </a>
+          </div>
+        </div>
+
+        <div class="sanctuary-side">
+          <div class="energy-core-card">
+            <div class="core-orb orbit-float" aria-hidden="true"></div>
+            <h3>适用使用场景</h3>
+            <ul class="scenario-list">
+              {FEATURED_AIRPORT.scenarios.map((item) => (
+                <li>✦ {item}</li>
+              ))}
+            </ul>
+            <div class="client-compat-box">
+              <strong>兼容主流客户端：</strong>
+              <p>{FEATURED_AIRPORT.clients.join(' · ')}</p>
+            </div>
+            <p class="core-foot">参考节点规模：{FEATURED_AIRPORT.nodeCount}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sanctuary-wrap {
+    padding: clamp(26px, 4.5vw, 46px);
+  }
+
+  .sanctuary-aura {
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 201, 138, 0.24), transparent 70%);
+    pointer-events: none;
+  }
+
+  .sanctuary-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.28fr 0.72fr;
+    gap: clamp(24px, 4vw, 40px);
+    align-items: center;
+  }
+
+  .brand-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .crest-orbit {
+    position: relative;
+    flex-shrink: 0;
+    padding: 8px;
+  }
+
+  .crest-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    border: 1.5px dashed rgba(232, 201, 138, 0.58);
+  }
+
+  .brand-logo {
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand-header h2 {
+    margin: 8px 0 4px;
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    color: #FFFFFF;
+  }
+
+  .brand-pos {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--starlight-gold);
+    font-weight: 600;
+  }
+
+  .sanctuary-desc {
+    color: #DCE2F7;
+    margin: 0 0 20px;
+  }
+
+  .spec-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .spec-box {
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(232, 201, 138, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .spec-k { font-size: 0.74rem; color: #9DA9CE; }
+  .spec-v { font-size: 0.88rem; font-weight: 700; color: #F5F4FA; }
+  .spec-v.mono { font-family: var(--font-mono); color: var(--starlight-gold); }
+
+  .region-line {
+    font-size: 0.88rem;
+    color: #D5DDF5;
+    margin-bottom: 14px;
+  }
+
+  .verification-note {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(117, 101, 217, 0.16);
+    border: 1px solid rgba(117, 101, 217, 0.36);
+    font-size: 0.85rem;
+    color: #D5D9EE;
+    margin-bottom: 22px;
+  }
+
+  .sanctuary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .energy-core-card {
+    padding: 26px;
+    border-radius: 26px;
+    background: rgba(10, 14, 32, 0.68);
+    border: 1px solid rgba(232, 201, 138, 0.34);
+    text-align: center;
+  }
+
+  .core-orb {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FFF4D4 0%, #E8C98A 45%, #7565D9 95%);
+    box-shadow: 0 0 40px rgba(232, 201, 138, 0.45);
+  }
+
+  .energy-core-card h3 {
+    margin: 0 0 12px;
+    font-size: 1.06rem;
+    color: var(--starlight-gold);
+  }
+
+  .scenario-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #E6EAF8;
+    text-align: left;
+  }
+
+  .client-compat-box {
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    text-align: left;
+    font-size: 0.82rem;
+    color: #CBD3EC;
+    margin-bottom: 12px;
+  }
+
+  .client-compat-box p { margin: 4px 0 0; }
+
+  .core-foot {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #9DA9CE;
+  }
+
+  @media (max-width: 980px) {
+    .sanctuary-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .spec-pills { grid-template-columns: repeat(2, 1fr); }
+    .brand-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>

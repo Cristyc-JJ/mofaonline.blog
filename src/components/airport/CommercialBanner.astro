@@ -1,0 +1,157 @@
+---
+import { AIRPORTS, FEATURED_AIRPORT } from '@data/airports';
+
+interface Props {
+  sectionLabel: string;
+  title: string;
+  description: string;
+}
+
+const { sectionLabel, title, description } = Astro.props;
+---
+
+<section class="commercial-top">
+  <div class="container">
+    <div class="top-grid">
+      <div class="top-copy">
+        <span class="arcane-pill">{sectionLabel}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <div class="top-quick-links">
+          <a href="/airports/" class="btn btn-primary btn-sm">12 家机场推荐目录</a>
+          <a href="/airports/#comparison" class="btn btn-ghost btn-sm">套餐与价格对比</a>
+          <a href="/guides/how-to-choose-airport/" class="btn btn-ghost btn-sm">机场购买指南</a>
+        </div>
+      </div>
+
+      <div class="featured-gold-card top-edgenova">
+        <div class="edge-head">
+          <img src={FEATURED_AIRPORT.logo} alt="边缘节点 EdgeNova" width="52" height="52" />
+          <div>
+            <span class="gold-pill pill-xs">唯一重点主推</span>
+            <h2>边缘节点 EdgeNova</h2>
+          </div>
+        </div>
+        <p>参考 IPLC 专线 · 1x 倍率 · 不限设备并发 · 参考 ¥22 起/120GB</p>
+        <div class="edge-btns">
+          <a href="/airports/edgenova/" class="btn btn-ghost btn-xs">深度评测</a>
+          <a
+            href={FEATURED_AIRPORT.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="btn btn-gold btn-xs"
+          >
+            前往官网套餐
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-nav-strip" aria-label="12 家机场品牌快速导航">
+      <span class="strip-label">12 家机场档案：</span>
+      {AIRPORTS.map((a) => (
+        <a href={`/airports/${a.slug}/`} class={`strip-pill ${a.isFeatured ? 'is-gold' : ''}`}>
+          {a.order} {a.nameZh}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .commercial-top {
+    padding-block: clamp(32px, 4.5vw, 52px);
+    border-bottom: 1px solid rgba(117, 101, 217, 0.24);
+  }
+
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .top-copy h1 {
+    margin: 12px 0 10px;
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  }
+
+  .top-copy p {
+    margin: 0 0 18px;
+    color: var(--text-light-muted);
+    max-width: 62ch;
+  }
+
+  .top-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-sm { padding: 9px 18px; font-size: 0.86rem; }
+  .btn-xs { padding: 8px 14px; font-size: 0.82rem; }
+  .pill-xs { padding: 2px 9px; font-size: 0.72rem; }
+
+  .top-edgenova {
+    padding: 20px;
+  }
+
+  .edge-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .edge-head img { border-radius: 14px; }
+  .edge-head h2 { margin: 4px 0 0; font-size: 1.12rem; }
+  .top-edgenova p { margin: 0 0 14px; font-size: 0.84rem; color: #DCE2F7; }
+
+  .edge-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .edge-btns .btn { width: 100%; }
+
+  .brand-nav-strip {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(117, 101, 217, 0.18);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .strip-label {
+    font-size: 0.82rem;
+    color: var(--energy-cyan);
+    font-weight: 700;
+  }
+
+  .strip-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(22, 29, 62, 0.75);
+    border: 1px solid rgba(117, 101, 217, 0.28);
+    color: #D5DDF5;
+  }
+
+  .strip-pill.is-gold {
+    border-color: rgba(232, 201, 138, 0.55);
+    color: var(--starlight-gold);
+  }
+
+  .strip-pill:hover {
+    border-color: var(--energy-cyan);
+    color: var(--energy-cyan);
+  }
+
+  @media (max-width: 960px) {
+    .top-grid { grid-template-columns: 1fr; }
+  }
+</style>

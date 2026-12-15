@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="可信云 品牌徽标">
+  <defs>
+    <linearGradient id="g" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#63D5D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#10162B"/>
+  <rect x="3" y="3" width="114" height="114" rx="25" stroke="url(#g)" stroke-width="1.5" stroke-opacity="0.45"/>
+  <path d="M60 18 L92 32 V60 C92 80 76 94 60 100 C44 94 28 80 28 60 V32 Z" fill="url(#g)" fill-opacity="0.18" stroke="url(#g)" stroke-width="2.8"/>
+  <text x="60" y="65" text-anchor="middle" fill="#F5F4FA" font-family="'Inter', 'PingFang SC', sans-serif" font-size="24" font-weight="800" letter-spacing="1">KX</text>
+  <text x="60" y="109" text-anchor="middle" fill="#A7F3D0" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8">可信云</text>
+</svg>

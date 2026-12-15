@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404）｜魔法上网"
+  description="抱歉，你访问的传送门坐标不存在，请返回魔法上网首页或使用站内搜索。"
+  theme="dark"
+  noindex={true}
+>
+  <section class="section-pad error-wrap">
+    <div class="container">
+      <div class="magic-card error-card">
+        <span class="arcane-pill">404 · 传送门坐标偏移</span>
+        <h1>未找到该魔法坐标</h1>
+        <p>你访问的页面可能已迁移或链接输入有误，可以通过下方入口快速回到核心知识区。</p>
+        <div class="error-actions">
+          <a href="/" class="btn btn-primary">返回首页</a>
+          <a href="/airports/" class="btn btn-ghost">查看 12 家机场目录</a>
+          <a href="/search/" class="btn btn-ghost">站内全文搜索</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .error-wrap {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+  .error-card {
+    max-width: 680px;
+    margin-inline: auto;
+    padding: clamp(28px, 5vw, 48px);
+    text-align: center;
+  }
+  .error-card h1 {
+    margin: 16px 0 12px;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  }
+  .error-card p {
+    color: #CBD3EC;
+    margin: 0 0 26px;
+  }
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>

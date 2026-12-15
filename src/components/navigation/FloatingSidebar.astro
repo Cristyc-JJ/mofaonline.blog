@@ -1,0 +1,251 @@
+---
+import { FEATURED_AIRPORT } from '@data/airports';
+
+const currentPath = Astro.url.pathname;
+
+const SIDE_LINKS = [
+  { label: '边缘节点重点推荐', href: '/airports/edgenova/', icon: '★' },
+  { label: '机场推荐', href: '/airports/', icon: '⛩' },
+  { label: '机场评测', href: '/rankings/', icon: '◈' },
+  { label: '套餐对比', href: '/airports/#comparison', icon: '⚖' },
+  { label: '魔法上网指南', href: '/guides/', icon: '📖' },
+  { label: '客户端教程', href: '/tutorials/', icon: '⌘' },
+  { label: '常见问题', href: '/faq/', icon: '?' },
+];
+
+const MOBILE_DOCK = [
+  { label: '首页', href: '/' },
+  { label: '边缘节点', href: '/airports/edgenova/' },
+  { label: '机场推荐', href: '/airports/' },
+  { label: '指南', href: '/guides/' },
+  { label: 'FAQ', href: '/faq/' },
+];
+---
+
+<!-- 桌面端左侧悬浮胶囊导航（按商业优先级排序） -->
+<aside class="floating-rail-left" aria-label="商业与内容快捷导航">
+  <nav class="rail-capsules">
+    {SIDE_LINKS.map((item) => {
+      const active = currentPath.startsWith(item.href.split('#')[0]);
+      return (
+        <a href={item.href} class={`rail-item ${active ? 'is-active' : ''}`} title={item.label}>
+          <span class="rail-orb" aria-hidden="true">{item.icon}</span>
+          <span class="rail-label">{item.label}</span>
+        </a>
+      );
+    })}
+  </nav>
+</aside>
+
+<!-- 桌面端右侧悬浮：边缘节点主推 + 快捷商业导航 -->
+<aside class="floating-guide-right" aria-label="边缘节点重点推荐">
+  <div class="guide-orb-card">
+    <span class="guide-badge">唯一重点主推</span>
+    <h3>边缘节点 EdgeNova</h3>
+    <p class="side-promo-desc">IPLC 专线 · 1x 倍率 · 不限设备</p>
+    <a
+      href={FEATURED_AIRPORT.registerUrl}
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      class="btn btn-gold side-cta-btn"
+    >
+      查看边缘节点套餐
+    </a>
+    <ul>
+      <li><a href="/airports/">✦ 12 家机场推荐目录</a></li>
+      <li><a href="/airports/#comparison">✦ 套餐价格与倍率对比</a></li>
+      <li><a href="/rankings/">✦ 机场品牌评测</a></li>
+      <li><a href="/guides/how-to-choose-airport/">✦ 机场购买指南</a></li>
+    </ul>
+  </div>
+</aside>
+
+<!-- 移动端底部悬浮快捷导航栏 -->
+<nav class="mobile-bottom-dock" aria-label="移动端底部快捷导航">
+  {MOBILE_DOCK.map((item) => {
+    const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
+    return (
+      <a href={item.href} class={`dock-link ${active ? 'is-active' : ''}`}>
+        {item.label}
+      </a>
+    );
+  })}
+</nav>
+
+<style>
+  .floating-rail-left {
+    position: fixed;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: var(--z-floating);
+    display: none;
+  }
+
+  .rail-capsules {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 10px;
+    border-radius: 999px;
+    background: rgba(16, 22, 43, 0.78);
+    border: 1px solid rgba(117, 101, 217, 0.36);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 40px rgba(5, 8, 22, 0.45);
+  }
+
+  .rail-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #CBD3EC;
+  }
+
+  .rail-orb {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    background: rgba(117, 101, 217, 0.16);
+    border: 1px solid rgba(117, 101, 217, 0.3);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .rail-item.is-active .rail-orb,
+  .rail-item:hover .rail-orb {
+    background: linear-gradient(135deg, #7565D9, #63D5D0);
+    border-color: #63D5D0;
+    color: #FFFFFF;
+    transform: scale(1.06);
+  }
+
+  .rail-label {
+    position: absolute;
+    left: 46px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(16, 22, 43, 0.95);
+    border: 1px solid rgba(99, 213, 208, 0.42);
+    color: #F5F4FA;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .rail-item:hover .rail-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .floating-guide-right {
+    position: fixed;
+    right: 16px;
+    bottom: 24px;
+    z-index: var(--z-floating);
+    display: none;
+  }
+
+  .guide-orb-card {
+    width: 186px;
+    padding: 16px;
+    border-radius: 24px;
+    background: rgba(14, 20, 44, 0.84);
+    border: 1px solid rgba(232, 201, 138, 0.42);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 48px rgba(5, 8, 22, 0.55);
+    color: #F5F4FA;
+  }
+
+  .guide-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: rgba(232, 201, 138, 0.18);
+    color: var(--starlight-gold);
+  }
+
+  .guide-orb-card h3 {
+    margin: 8px 0 4px;
+    font-size: 0.94rem;
+  }
+
+  .side-promo-desc {
+    margin: 0 0 10px;
+    font-size: 0.75rem;
+    color: #B9C2DF;
+  }
+
+  .side-cta-btn {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    margin-bottom: 12px;
+  }
+
+  .guide-orb-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: #BCC6E6;
+  }
+
+  .guide-orb-card a:hover {
+    color: var(--energy-cyan);
+  }
+
+  @media (min-width: 1380px) {
+    .floating-rail-left,
+    .floating-guide-right {
+      display: block;
+    }
+  }
+
+  .mobile-bottom-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    z-index: var(--z-header);
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: rgba(12, 17, 36, 0.9);
+    border: 1px solid rgba(117, 101, 217, 0.42);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  }
+
+  .dock-link {
+    padding: 7px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #CBD3EC;
+    white-space: nowrap;
+  }
+
+  .dock-link.is-active {
+    background: linear-gradient(135deg, #7565D9, #579FE9);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 1120px) {
+    .mobile-bottom-dock {
+      display: flex;
+    }
+  }
+</style>

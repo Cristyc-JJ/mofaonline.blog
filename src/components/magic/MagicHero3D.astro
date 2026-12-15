@@ -1,0 +1,208 @@
+---
+import { FEATURED_AIRPORT } from '@data/airports';
+---
+
+<section class="hero-cosmos">
+  <div class="hero-stage-bg" aria-hidden="true">
+    <picture>
+      <source srcset="/images/hero/magic-academy-hero.webp" type="image/webp" />
+      <img
+        src="/images/hero/magic-academy-hero.jpg"
+        alt="魔法上网 3D 魔法学院与全球网络连接星门主视觉"
+        width="1024"
+        height="1024"
+        fetchpriority="high"
+        class="hero-castle-img"
+      />
+    </picture>
+    <div class="hero-scrim-left"></div>
+    <div class="hero-scrim-vertical"></div>
+    <div class="hero-portal-aura slow-spin"></div>
+  </div>
+
+  <div class="container hero-content-wrap">
+    <div class="hero-copy">
+      <div class="arcane-pill">
+        <span class="pulse-dot"></span>
+        <span>mofaonline.blog｜魔法上网 · 机场推荐与使用指南平台</span>
+      </div>
+
+      <h1>
+        <span class="h1-brand">魔法上网指南</span><span class="h1-colon">：</span><span class="h1-rest">机场推荐、选择方法与使用教程</span>
+      </h1>
+
+      <div class="hero-prose">
+        <p>
+          <strong>魔法上网</strong>（mofaonline.blog）是专注于机场推荐、品牌评测、套餐对比与客户端教程的中文网络知识平台。我们以 3D 魔法学院与全球星门为视觉主线，将复杂的跨境网络选择过程转化为结构化、可核验的实用参考。
+        </p>
+        <p>
+          在机场推荐业务中，本站唯一重点推荐 <strong>边缘节点（EdgeNova）</strong>，同时按统一资料标准客观收录极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云与神行加速共 12 家机场品牌。你可以直接对比各家的月付/年付价格、流量配额、1x 倍率规则、IPLC 与 IEPL 专线及 BGP 中转线路特征，并结合 Windows、macOS、iOS 与 Android 客户端（Clash Verge Rev、Mihomo、Shadowrocket、sing-box）教程与故障排查指南，做出稳妥选择。所有资料均标注来源与最后核验时间，不作绝对稳定或永不波动的虚假承诺。
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a
+          href={FEATURED_AIRPORT.registerUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="btn btn-gold"
+        >
+          查看边缘节点套餐
+        </a>
+        <a href="/airports/#comparison" class="btn btn-primary">查看12家机场对比</a>
+      </div>
+
+      <ul class="hero-trust-row" aria-label="核心服务维度">
+        <li>
+          <span class="trust-dot gold"></span>
+          <span>边缘节点 EdgeNova 唯一主推</span>
+        </li>
+        <li>
+          <span class="trust-dot cyan"></span>
+          <span>12 家机场品牌档案与链接核验</span>
+        </li>
+        <li>
+          <span class="trust-dot purple"></span>
+          <span>客户端教程与 84+ 常见问题</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-cosmos {
+    position: relative;
+    min-height: min(740px, 84vh);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(42px, 5.5vw, 76px);
+    overflow: hidden;
+  }
+
+  .hero-stage-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+  .hero-castle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 36%;
+    opacity: 0.78;
+    filter: saturate(1.08) contrast(1.04);
+  }
+
+  .hero-scrim-left {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(7, 11, 25, 0.95) 0%,
+      rgba(10, 15, 34, 0.88) 46%,
+      rgba(14, 20, 44, 0.44) 74%,
+      rgba(10, 15, 34, 0.65) 100%
+    );
+  }
+
+  .hero-scrim-vertical {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(7, 11, 25, 0.7) 0%,
+      transparent 18%,
+      transparent 74%,
+      rgba(7, 11, 25, 0.98) 100%
+    );
+  }
+
+  .hero-portal-aura {
+    position: absolute;
+    right: 6%;
+    top: 12%;
+    width: clamp(300px, 36vw, 520px);
+    height: clamp(300px, 36vw, 520px);
+    border-radius: 50%;
+    border: 1px dashed rgba(232, 201, 138, 0.28);
+    box-shadow: inset 0 0 80px rgba(99, 213, 208, 0.14);
+  }
+
+  .hero-content-wrap { position: relative; z-index: 2; }
+  .hero-copy { max-width: 720px; }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--starlight-gold);
+    box-shadow: 0 0 12px var(--starlight-gold);
+  }
+
+  .hero-copy h1 {
+    margin: 18px 0 20px;
+    font-size: clamp(1.9rem, 3.8vw, 3.05rem);
+    line-height: 1.24;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .h1-brand {
+    background: linear-gradient(135deg, #F0D69E 0%, #63D5D0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .h1-colon { color: #E8C98A; }
+
+  .h1-rest {
+    background: linear-gradient(135deg, #FFFFFF 0%, #DCE4FF 65%, #9FD6F5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 26px;
+    color: #D7DFF5;
+    font-size: clamp(0.95rem, 1.12vw, 1.03rem);
+    line-height: 1.8;
+    text-shadow: 0 2px 12px rgba(7, 11, 25, 0.78);
+  }
+
+  .hero-prose p { margin: 0; }
+  .hero-prose strong { color: var(--starlight-gold); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+
+  .hero-trust-row {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #DCE3FA;
+  }
+
+  .hero-trust-row li { display: inline-flex; align-items: center; gap: 8px; }
+  .trust-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .trust-dot.cyan { background: var(--energy-cyan); box-shadow: 0 0 10px var(--energy-cyan); }
+  .trust-dot.purple { background: var(--magic-purple); box-shadow: 0 0 10px var(--magic-purple); }
+  .trust-dot.gold { background: var(--starlight-gold); box-shadow: 0 0 10px var(--starlight-gold); }
+
+  @media (max-width: 900px) {
+    .hero-cosmos { min-height: auto; padding-block: 38px 48px; }
+    .hero-castle-img { object-position: center 22%; opacity: 0.44; }
+    .hero-scrim-left {
+      background: linear-gradient(
+        180deg,
+        rgba(7, 11, 25, 0.8) 0%,
+        rgba(10, 15, 34, 0.9) 50%,
+        rgba(7, 11, 25, 0.98) 100%
+      );
+    }
+    .hero-portal-aura { display: none; }
+  }
+</style>

@@ -1,0 +1,166 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head">
+      <span class="arcane-pill">5.2 全球网络星图（知识原理示意）</span>
+      <h2>立体全球网络轨道与常见节点地区分布</h2>
+      <p>以下星图用于直观展示跨境连接的三段传输路径与主流地区特征，仅供网络知识理解，不代表任何实时测速或节点在线监控。</p>
+    </div>
+
+    <div class="starmap-shell magic-card">
+      <div class="globe-stage">
+        <svg viewBox="0 0 420 340" class="globe-svg" role="img" aria-label="全球网络连接星图示意图">
+          <defs>
+            <radialGradient id="planetGlow" cx="42%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#63D5D0" stop-opacity="0.55" />
+              <stop offset="48%" stop-color="#579FE9" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#10162B" stop-opacity="0.95" />
+            </radialGradient>
+            <linearGradient id="arcLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#63D5D0" />
+              <stop offset="50%" stop-color="#7565D9" />
+              <stop offset="100%" stop-color="#E8C98A" />
+            </linearGradient>
+          </defs>
+
+          <!-- 外围轨道环 -->
+          <ellipse cx="210" cy="170" rx="182" ry="64" transform="rotate(-18 210 170)" fill="none" stroke="rgba(99,213,208,0.28)" stroke-dasharray="6 5" />
+          <ellipse cx="210" cy="170" rx="176" ry="58" transform="rotate(20 210 170)" fill="none" stroke="rgba(232,201,138,0.24)" />
+
+          <!-- 立体星球本体 -->
+          <circle cx="210" cy="170" r="108" fill="url(#planetGlow)" stroke="rgba(99,213,208,0.45)" stroke-width="1.5" />
+          <ellipse cx="210" cy="170" rx="48" ry="108" fill="none" stroke="rgba(245,244,250,0.14)" />
+          <ellipse cx="210" cy="170" rx="108" ry="38" fill="none" stroke="rgba(245,244,250,0.14)" />
+
+          <!-- 发光数据弧线 -->
+          <path d="M165 182 Q210 85 268 134" fill="none" stroke="url(#arcLine)" stroke-width="2.2" class="data-arc" />
+          <path d="M165 182 Q130 105 92 142" fill="none" stroke="url(#arcLine)" stroke-width="1.8" class="data-arc" />
+          <path d="M165 182 Q245 225 322 195" fill="none" stroke="url(#arcLine)" stroke-width="1.8" class="data-arc" />
+
+          <!-- 节点坐标点 -->
+          <circle cx="165" cy="182" r="6" fill="#63D5D0" />
+          <text x="148" y="204" fill="#F5F4FA" font-size="11" font-weight="700">本地/入口</text>
+
+          <circle cx="268" cy="134" r="5.5" fill="#E8C98A" />
+          <text x="278" y="132" fill="#E8C98A" font-size="11" font-weight="700">HK / TW / JP</text>
+
+          <circle cx="322" cy="195" r="5.5" fill="#63D5D0" />
+          <text x="310" y="218" fill="#63D5D0" font-size="11" font-weight="700">SG 新加坡</text>
+
+          <circle cx="92" cy="142" r="5.5" fill="#579FE9" />
+          <text x="48" y="132" fill="#9FD6F5" font-size="11" font-weight="700">US / EU</text>
+        </svg>
+      </div>
+
+      <div class="starmap-details">
+        <div class="region-grid">
+          <div class="region-node">
+            <span class="node-tag">低延迟优先</span>
+            <h3>🇭🇰 中国香港 / 🇹🇼 台湾</h3>
+            <p>物理距离近、交互响应敏捷，适合日常网页检索与华语流媒体；主流 AI 服务多不支持香港地区。</p>
+          </div>
+          <div class="region-node">
+            <span class="node-tag">AI 与亚太枢纽</span>
+            <h3>🇸🇬 新加坡 / 🇯🇵 日本</h3>
+            <p>兼顾较低延迟与充足国际带宽，普遍适合 ChatGPT、Claude、Gemini、GitHub 及日区内容。</p>
+          </div>
+          <div class="region-node">
+            <span class="node-tag">美区资源与下载</span>
+            <h3>🇺🇸 美国 / 🇪🇺 欧洲</h3>
+            <p>服务器与原生 IP 资源丰富，适合美区限定 AI 功能、学术数据库及大带宽下载分流。</p>
+          </div>
+          <div class="region-node">
+            <span class="node-tag">跨网传输骨干</span>
+            <h3>BGP + IPLC / IEPL</h3>
+            <p>国内多线 BGP 入口优化本地运营商接入，专线通道减少晚高峰公网国际出口丢包。</p>
+          </div>
+        </div>
+        <div class="starmap-foot">
+          <a href="/tech/bgp-and-routing/" class="btn btn-ghost">阅读 BGP 与全球选路解析</a>
+          <a href="/tech/iplc-vs-iepl/" class="btn btn-primary">对比 IPLC 与 IEPL 专线</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .starmap-shell {
+    padding: clamp(22px, 4vw, 38px);
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .globe-stage {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    border-radius: 26px;
+    background: radial-gradient(circle at 50% 50%, rgba(87, 159, 233, 0.14), rgba(7, 11, 25, 0.6));
+    border: 1px solid rgba(99, 213, 208, 0.22);
+  }
+
+  .globe-svg {
+    width: min(390px, 100%);
+    height: auto;
+  }
+
+  .data-arc {
+    stroke-dasharray: 8 5;
+    animation: arcFlow 14s linear infinite;
+  }
+
+  @keyframes arcFlow {
+    to { stroke-dashoffset: -120; }
+  }
+
+  .region-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .region-node {
+    padding: 16px;
+    border-radius: 20px;
+    background: rgba(10, 14, 32, 0.52);
+    border: 1px solid rgba(117, 101, 217, 0.22);
+  }
+
+  .node-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--energy-cyan);
+  }
+
+  .region-node h3 {
+    margin: 4px 0 6px;
+    font-size: 1rem;
+  }
+
+  .region-node p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-light-muted);
+  }
+
+  .starmap-foot {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 980px) {
+    .starmap-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .region-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

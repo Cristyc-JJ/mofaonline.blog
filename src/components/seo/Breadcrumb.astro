@@ -1,0 +1,89 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  light?: boolean;
+}
+
+const { items, light = false } = Astro.props;
+const siteUrl = 'https://mofaonline.blog';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, siteUrl).toString() } : {}),
+  })),
+};
+---
+
+<nav aria-label="面包屑导航" class={`breadcrumb ${light ? 'is-light' : 'is-dark'}`}>
+  <ol>
+    {items.map((item, idx) => (
+      <li>
+        {item.href && idx < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+        {idx < items.length - 1 && <span class="sep" aria-hidden="true">/</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<style>
+  .breadcrumb ol {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .is-dark a {
+    color: #9DA9CE;
+  }
+
+  .is-dark a:hover {
+    color: #63D5D0;
+  }
+
+  .is-dark span[aria-current='page'] {
+    color: #F5F4FA;
+  }
+
+  .is-light a {
+    color: #525B7A;
+  }
+
+  .is-light a:hover {
+    color: #5546B8;
+  }
+
+  .is-light span[aria-current='page'] {
+    color: #151B33;
+    font-weight: 600;
+  }
+
+  .sep {
+    opacity: 0.5;
+  }
+</style>

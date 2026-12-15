@@ -1,0 +1,197 @@
+<section class="section-pad">
+  <div class="container">
+    <div class="library-sanctum">
+      <div class="library-intro">
+        <span class="arcane-pill">5.1 魔法知识图书馆</span>
+        <h2>悬浮于星海中的魔法上网卷轴与知识典藏</h2>
+        <p>
+          把零散的代理术语整理成结构化魔法卷轴：先看懂底层原理，再对比线路、倍率与协议，最后完成全平台客户端配置。
+        </p>
+        <div class="crystal-pedestal" aria-hidden="true">
+          <div class="crystal-orb orbit-float"></div>
+          <div class="pedestal-ring"></div>
+        </div>
+        <a href="/guides/" class="btn btn-primary">进入魔法知识图书馆</a>
+      </div>
+
+      <div class="scrolls-shelf">
+        <a href="/guides/what-is-mofaonline/" class="scroll-folio folio-primary">
+          <span class="folio-num">卷轴 I</span>
+          <div>
+            <h3>魔法上网基础原理与分流机制</h3>
+            <p>理解本地代理、加密隧道与规则模式如何协同工作，避免国内流量误走海外节点。</p>
+          </div>
+          <span class="folio-arrow">→</span>
+        </a>
+
+        <a href="/tech/proxy-protocols/" class="scroll-folio">
+          <span class="folio-num">卷轴 II</span>
+          <div>
+            <h3>代理协议知识：VLESS / Trojan / SS / Hysteria 2</h3>
+            <p>拆解四大主流协议的加密特征、UDP 差异与不同宽带下的兼容表现。</p>
+          </div>
+          <span class="folio-arrow">→</span>
+        </a>
+
+        <a href="/tech/iplc-vs-iepl/" class="scroll-folio">
+          <span class="folio-num">卷轴 III</span>
+          <div>
+            <h3>网络线路解析：IPLC、IEPL 与 BGP 多线中转</h3>
+            <p>看懂为什么晚高峰公网直连易拥堵，以及专线入口与落地节点的真实作用。</p>
+          </div>
+          <span class="folio-arrow">→</span>
+        </a>
+
+        <a href="/guides/airport-pricing-and-multiplier/" class="scroll-folio">
+          <span class="folio-num">卷轴 IV</span>
+          <div>
+            <h3>节点地区与流量倍率深度拆解</h3>
+            <p>1x 与 2x/3x 倍率如何影响真实可用流量？月付、年付与一次性包如何取舍？</p>
+          </div>
+          <span class="folio-arrow">→</span>
+        </a>
+
+        <a href="/guides/ai-and-streaming-guide/" class="scroll-folio">
+          <span class="folio-num">卷轴 V</span>
+          <div>
+            <h3>AI 工具与国际流媒体分流配置</h3>
+            <p>避开香港地区限制，用独立策略组稳定连接 ChatGPT、Claude 与海外流媒体。</p>
+          </div>
+          <span class="folio-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .library-sanctum {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(28px, 4vw, 52px);
+    align-items: center;
+    padding: clamp(24px, 4vw, 44px);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(145deg, rgba(22, 29, 62, 0.72), rgba(11, 16, 36, 0.88));
+    border: 1px solid rgba(117, 101, 217, 0.28);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: var(--blur-glass);
+  }
+
+  .library-intro h2 {
+    margin: 14px 0 14px;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    line-height: 1.28;
+  }
+
+  .library-intro p {
+    margin: 0 0 24px;
+    color: var(--text-light-muted);
+  }
+
+  .crystal-pedestal {
+    position: relative;
+    height: 92px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+  }
+
+  .crystal-orb {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, #63D5D0 0%, #7565D9 60%, #E8C98A 100%);
+    box-shadow: 0 0 36px rgba(99, 213, 208, 0.45);
+  }
+
+  .pedestal-ring {
+    position: absolute;
+    left: -10px;
+    bottom: 6px;
+    width: 82px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(232, 201, 138, 0.48);
+  }
+
+  .scrolls-shelf {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .scroll-folio {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 22px;
+    background: rgba(10, 14, 32, 0.56);
+    border: 1px solid rgba(117, 101, 217, 0.24);
+    transition: transform 0.28s var(--ease-magic), border-color 0.28s ease, background 0.28s ease;
+  }
+
+  .scroll-folio:hover {
+    transform: translateX(6px);
+    border-color: var(--energy-cyan);
+    background: rgba(24, 33, 72, 0.78);
+  }
+
+  .folio-primary {
+    background: linear-gradient(135deg, rgba(117, 101, 217, 0.26), rgba(16, 22, 43, 0.8));
+    border-color: rgba(99, 213, 208, 0.36);
+  }
+
+  .folio-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--starlight-gold);
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(232, 201, 138, 0.12);
+    text-align: center;
+  }
+
+  .scroll-folio h3 {
+    margin: 0 0 4px;
+    font-size: 1.04rem;
+  }
+
+  .scroll-folio p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-light-muted);
+  }
+
+  .folio-arrow {
+    font-size: 1.1rem;
+    color: var(--energy-cyan);
+    font-weight: 700;
+  }
+
+  @media (max-width: 960px) {
+    .library-sanctum {
+      grid-template-columns: 1fr;
+    }
+    .crystal-pedestal {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .scroll-folio {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .folio-num {
+      justify-self: start;
+    }
+    .folio-arrow {
+      display: none;
+    }
+  }
+</style>

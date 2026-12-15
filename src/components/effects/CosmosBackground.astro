@@ -1,0 +1,337 @@
+---
+interface Props {
+  subtle?: boolean;
+}
+
+const { subtle = false } = Astro.props;
+---
+
+<div class={`cosmos-layer ${subtle ? 'is-subtle' : ''}`} aria-hidden="true">
+    <div class="cosmos-nebula nebula-1" data-parallax="0.03"></div>
+    <div class="cosmos-nebula nebula-2" data-parallax="-0.025"></div>
+    <div class="cosmos-nebula nebula-3" data-parallax="0.02"></div>
+    <canvas id="cosmos-canvas"></canvas>
+
+    <!-- 左侧与右侧边缘轻量化空间魔法装饰（仅宽屏可见，绝不遮挡正文） -->
+    <div class="ambient-edge edge-left">
+      <svg class="astrolabe-svg slow-spin" viewBox="0 0 180 180" fill="none">
+        <circle cx="90" cy="90" r="82" stroke="rgba(117,101,217,0.28)" stroke-dasharray="6 6" />
+        <circle cx="90" cy="90" r="62" stroke="rgba(99,213,208,0.24)" />
+        <polygon points="90,20 150,125 30,125" stroke="rgba(232,201,138,0.22)" stroke-width="1.2" />
+      </svg>
+      <div class="crystal-shard orbit-float"></div>
+    </div>
+
+    <div class="ambient-edge edge-right">
+      <div class="orbital-planet orbit-float">
+        <div class="planet-core"></div>
+        <div class="planet-ring"></div>
+      </div>
+      <div class="rune-node"></div>
+    </div>
+  </div>
+
+<style>
+  .cosmos-layer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-cosmos);
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .cosmos-layer.is-subtle {
+    opacity: 0.65;
+  }
+
+  #cosmos-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .cosmos-nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    will-change: transform;
+  }
+
+  .nebula-1 {
+    width: 620px;
+    height: 620px;
+    top: -160px;
+    left: -140px;
+    background: radial-gradient(circle, rgba(117, 101, 217, 0.34), transparent 70%);
+  }
+
+  .nebula-2 {
+    width: 560px;
+    height: 560px;
+    top: 28%;
+    right: -180px;
+    background: radial-gradient(circle, rgba(87, 159, 233, 0.25), transparent 70%);
+  }
+
+  .nebula-3 {
+    width: 520px;
+    height: 520px;
+    bottom: -140px;
+    left: 25%;
+    background: radial-gradient(circle, rgba(99, 213, 208, 0.18), transparent 70%);
+  }
+
+  .ambient-edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 220px;
+    display: none;
+  }
+
+  @media (min-width: 1460px) {
+    .ambient-edge {
+      display: block;
+    }
+  }
+
+  .edge-left {
+    left: 14px;
+  }
+
+  .edge-right {
+    right: 14px;
+  }
+
+  .astrolabe-svg {
+    position: absolute;
+    top: 22%;
+    left: 16px;
+    width: 150px;
+    height: 150px;
+    opacity: 0.7;
+  }
+
+  .crystal-shard {
+    position: absolute;
+    bottom: 18%;
+    left: 52px;
+    width: 26px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(155deg, rgba(99, 213, 208, 0.45), rgba(117, 101, 217, 0.18));
+    border: 1px solid rgba(99, 213, 208, 0.45);
+    transform: rotate(18deg);
+    box-shadow: 0 0 24px rgba(99, 213, 208, 0.3);
+  }
+
+  .orbital-planet {
+    position: absolute;
+    top: 28%;
+    right: 26px;
+    width: 120px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+  }
+
+  .planet-core {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #63D5D0, #579FE9 45%, #1A214A 90%);
+    box-shadow: 0 0 32px rgba(99, 213, 208, 0.35);
+  }
+
+  .planet-ring {
+    position: absolute;
+    width: 108px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(232, 201, 138, 0.45);
+    transform: rotate(-22deg);
+  }
+
+  .rune-node {
+    position: absolute;
+    bottom: 22%;
+    right: 68px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #E8C98A;
+    box-shadow: 0 0 22px #E8C98A, 0 0 48px rgba(232, 201, 138, 0.35);
+    opacity: 0.65;
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('cosmos-canvas') as HTMLCanvasElement | null;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const isMobile = window.innerWidth < 768;
+    const starCount = isMobile ? 42 : 95;
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    let lastTime = 0;
+
+    interface Star {
+      x: number;
+      y: number;
+      r: number;
+      baseAlpha: number;
+      speed: number;
+      phase: number;
+      vy: number;
+      color: string;
+    }
+
+    interface ShootingStar {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      len: number;
+      life: number;
+      maxLife: number;
+    }
+
+    const palette = ['#F5F4FA', '#63D5D0', '#579FE9', '#E8C98A', '#B8B2F0'];
+    let stars: Star[] = [];
+    let shooter: ShootingStar | null = null;
+    let nextShootAt = 2500;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas!.width = Math.floor(width * dpr);
+      canvas!.height = Math.floor(height * dpr);
+      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() < 0.14 ? 1.8 + Math.random() * 1.1 : 0.7 + Math.random() * 1.1,
+        baseAlpha: 0.25 + Math.random() * 0.6,
+        speed: 0.0008 + Math.random() * 0.0018,
+        phase: Math.random() * Math.PI * 2,
+        vy: -0.04 - Math.random() * 0.08,
+        color: palette[Math.floor(Math.random() * palette.length)],
+      }));
+    }
+
+    function drawFrame(now: number) {
+      if (!ctx) return;
+      // 限制约 30fps 以兼顾梦幻流畅度与低能耗
+      if (now - lastTime < 32) {
+        rafId = requestAnimationFrame(drawFrame);
+        return;
+      }
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (const s of stars) {
+        if (!prefersReduced) {
+          s.y += s.vy;
+          if (s.y < -4) {
+            s.y = height + 4;
+            s.x = Math.random() * width;
+          }
+        }
+        const alpha = prefersReduced
+          ? s.baseAlpha
+          : s.baseAlpha * (0.55 + 0.45 * Math.sin(now * s.speed + s.phase));
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!prefersReduced && !isMobile) {
+        if (!shooter && now > nextShootAt) {
+          shooter = {
+            x: width * (0.2 + Math.random() * 0.6),
+            y: height * (0.05 + Math.random() * 0.25),
+            vx: 6.5,
+            vy: 3.2,
+            len: 90,
+            life: 0,
+            maxLife: 42,
+          };
+          nextShootAt = now + 5500 + Math.random() * 6000;
+        }
+
+        if (shooter) {
+          shooter.x += shooter.vx;
+          shooter.y += shooter.vy;
+          shooter.life += 1;
+          const fade = Math.max(0, 1 - shooter.life / shooter.maxLife);
+          const grad = ctx.createLinearGradient(
+            shooter.x,
+            shooter.y,
+            shooter.x - shooter.vx * 10,
+            shooter.y - shooter.vy * 10
+          );
+          grad.addColorStop(0, `rgba(232, 201, 138, ${0.85 * fade})`);
+          grad.addColorStop(1, 'rgba(99, 213, 208, 0)');
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(shooter.x, shooter.y);
+          ctx.lineTo(shooter.x - shooter.vx * 10, shooter.y - shooter.vy * 10);
+          ctx.stroke();
+
+          if (shooter.life >= shooter.maxLife) shooter = null;
+        }
+      }
+
+      if (!prefersReduced) {
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    }
+
+    resize();
+    if (prefersReduced) {
+      drawFrame(0);
+    } else {
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+      } else if (!prefersReduced) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    });
+
+    // 轻量鼠标视差（仅桌面且未开启减弱动画）
+    if (!prefersReduced && !isMobile) {
+      const nebulas = Array.from(document.querySelectorAll<HTMLElement>('.cosmos-nebula[data-parallax]'));
+      window.addEventListener(
+        'mousemove',
+        (e) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          for (const el of nebulas) {
+            const factor = Number(el.dataset.parallax || 0.02) * 400;
+            el.style.transform = `translate3d(${nx * factor}px, ${ny * factor}px, 0)`;
+          }
+        },
+        { passive: true }
+      );
+    }
+  }
+</script>

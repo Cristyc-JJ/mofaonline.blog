@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="榴莲云 品牌徽标">
+  <defs>
+    <linearGradient id="g" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#84CC16"/>
+      <stop offset="100%" stop-color="#E8C98A"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#10162B"/>
+  <rect x="3" y="3" width="114" height="114" rx="25" stroke="url(#g)" stroke-width="1.5" stroke-opacity="0.45"/>
+  <polygon points="60,18 88,36 92,72 60,98 28,72 32,36" fill="url(#g)" fill-opacity="0.2" stroke="url(#g)" stroke-width="2.6"/><circle cx="60" cy="58" r="18" fill="none" stroke="#D9F99D" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="60" y="65" text-anchor="middle" fill="#F5F4FA" font-family="'Inter', 'PingFang SC', sans-serif" font-size="24" font-weight="800" letter-spacing="1">LL</text>
+  <text x="60" y="109" text-anchor="middle" fill="#D9F99D" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8">榴莲云</text>
+</svg>

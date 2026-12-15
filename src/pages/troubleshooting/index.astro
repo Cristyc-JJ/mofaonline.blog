@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import CommercialBanner from '@components/airport/CommercialBanner.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('troubleshooting');
+---
+
+<BaseLayout
+  title="魔法上网故障实验室：连接失败、超时与 DNS 泄漏排查｜魔法上网"
+  description="魔法上网故障排查实验室：系统解决订阅无法导入、节点连接超时、延迟异常、DNS 泄漏、端口占用与 AI 服务无法访问等常见问题。"
+  theme="tech"
+  scene="troubleshooting"
+>
+  <CommercialBanner
+    sectionLabel="故障实验室 · 连接与订阅诊断"
+    title="魔法上网连接故障排查实验室"
+    description="遇到订阅无法导入、节点全部超时或 AI 403？按四步法快速排错；若需更稳定的专线备选，可查阅上方 12 家机场档案。"
+  />
+
+  <section class="section-pad">
+    <div class="container hub-grid">
+      {articles.map((post) => (
+        <a href={`/troubleshooting/${post.id}/`} class="magic-card hub-card">
+          <span class="hub-cat">{post.data.category}</span>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+          <div class="hub-meta">
+            <span>{post.data.readingTime}</span>
+            <span>更新于 {post.data.updatedAt}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .hub-card { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .hub-cat { font-size: 0.78rem; font-weight: 700; color: var(--energy-cyan); }
+  .hub-card h2 { margin: 0; font-size: 1.22rem; }
+  .hub-card p { margin: 0; color: var(--text-light-muted); font-size: 0.94rem; }
+  .hub-meta { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; font-size: 0.82rem; color: #9DA9CE; }
+  @media (max-width: 768px) { .hub-grid { grid-template-columns: 1fr; } }
+</style>

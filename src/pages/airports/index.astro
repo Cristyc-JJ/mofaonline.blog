@@ -1,0 +1,394 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/seo/Breadcrumb.astro';
+import FeaturedEdgeNova from '@components/airport/FeaturedEdgeNova.astro';
+import AirportCard from '@components/airport/AirportCard.astro';
+import { AIRPORTS } from '@data/airports';
+import { AIRPORT_PLAN_MATRIX } from '@data/airport-plans';
+
+const airportItemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '魔法上网机场推荐与 12 家收录品牌目录',
+  numberOfItems: AIRPORTS.length,
+  itemListElement: AIRPORTS.map((a, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: a.nameZh,
+    url: `https://mofaonline.blog/airports/${a.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="魔法上网机场推荐与 12 家品牌数据库｜魔法上网"
+  description="魔法上网机场推荐专题：唯一主推边缘节点（EdgeNova），并按价格、线路、流量、协议与多设备支持实时筛选 12 家收录机场品牌。"
+  theme="dark"
+  scene="airports"
+  jsonLd={airportItemListSchema}
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { label: '首页', href: '/' },
+          { label: '机场推荐' },
+        ]}
+      />
+      <span class="arcane-pill">魔法上网机场推荐专题</span>
+      <h1>魔法上网机场推荐与 12 家品牌对比</h1>
+      <p class="banner-desc">
+        本站共收录 12 家跨境网络服务品牌，其中仅「边缘节点（EdgeNova）」为全站重点主推。所有数据均标注资料来源与核验状态，支持基于真实字段的多维度筛选。
+      </p>
+    </div>
+  </section>
+
+  <!-- 边缘节点独立重点推荐 -->
+  <FeaturedEdgeNova />
+
+  <!-- 实时筛选器 + 12 家品牌目录 -->
+  <section id="directory" class="section-pad">
+    <div class="container">
+      <div class="section-head">
+        <span class="arcane-pill">数据库实时筛选</span>
+        <h2>按预算、线路、流量与协议筛选机场</h2>
+        <p>所有筛选条件均直接读取每家机场的结构化数据库字段；若某项为“暂待核实”，建议点进品牌档案或官网面板二次确认。</p>
+      </div>
+
+      <form id="airport-filter-form" class="filter-bar magic-card" aria-label="机场筛选器">
+        <div class="filter-group">
+          <label for="filter-price">参考月付上限</label>
+          <select id="filter-price">
+            <option value="all">不限价格</option>
+            <option value="18">¥18 及以下</option>
+            <option value="22">¥22 及以下</option>
+            <option value="25">¥25 及以下</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-line">线路类型</label>
+          <select id="filter-line">
+            <option value="all">全部线路</option>
+            <option value="IPLC">IPLC 专线</option>
+            <option value="IEPL">IEPL 专线</option>
+            <option value="BGP+专线">BGP 中转 + 专线</option>
+            <option value="混合专线">IPLC / IEPL 混合</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-traffic">参考起步流量</label>
+          <select id="filter-traffic">
+            <option value="0">不限流量</option>
+            <option value="100">100GB 及以上</option>
+            <option value="120">120GB 及以上</option>
+            <option value="150">150GB 及以上</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-protocol">支持协议</label>
+          <select id="filter-protocol">
+            <option value="all">全部协议</option>
+            <option value="Trojan">Trojan</option>
+            <option value="Shadowsocks">Shadowsocks</option>
+            <option value="V2Ray">V2Ray</option>
+            <option value="VLESS">VLESS</option>
+            <option value="Hysteria 2">Hysteria 2</option>
+          </select>
+        </div>
+
+        <div class="filter-group filter-check">
+          <label class="checkbox-pill">
+            <input type="checkbox" id="filter-unlimited" />
+            <span>仅看不限设备并发</span>
+          </label>
+        </div>
+
+        <button type="button" id="filter-reset" class="btn btn-ghost btn-sm">重置筛选</button>
+      </form>
+
+      <p id="filter-status" class="filter-status">当前显示全部 12 家收录品牌</p>
+
+      <div id="airport-cards-list" class="airports-grid">
+        {AIRPORTS.map((airport) => (
+          <AirportCard airport={airport} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 套餐横向对比表 -->
+  <section id="comparison" class="section-pad">
+    <div class="container">
+      <div class="section-head">
+        <span class="arcane-pill">套餐与协议横向对比</span>
+        <h2>12 家机场核心规格对照表</h2>
+      </div>
+      <div class="table-shell magic-card">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>参考月付</th>
+              <th>起步流量</th>
+              <th>倍率</th>
+              <th>线路架构</th>
+              <th>协议</th>
+              <th>设备政策</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {AIRPORT_PLAN_MATRIX.map((row) => (
+              <tr class={row.isFeatured ? 'featured-row' : ''}>
+                <td class="mono">{row.order}</td>
+                <td>
+                  <a href={`/airports/${row.airportId}/`} class="brand-cell-link">{row.nameZh}</a>
+                </td>
+                <td>{row.entryPriceText}</td>
+                <td>{row.entryTrafficText}</td>
+                <td>{row.multiplierText}</td>
+                <td>{row.lineArchitecture}</td>
+                <td>{row.protocolSummary}</td>
+                <td>{row.devicePolicy}</td>
+                <td class="note-cell">{row.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 购买前注意事项 -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="magic-card caution-box">
+        <h2>机场购买前必读注意事项</h2>
+        <ul>
+          <li><strong>首月优先原则：</strong>无论参考评价如何，首次使用新机场均建议先购买最低周期的月付套餐，在常用宽带与晚高峰实测后再决定是否续费。</li>
+          <li><strong>核对实时价格与优惠码：</strong>第三方收录资料中的价格、节点数与优惠码可能随商家调整而变化，下单前务必核对官网实时结算金额。</li>
+          <li><strong>理性看待宣传词：</strong>跨境网络不存在绝对 100% 稳定或永不波动的服务，保留 1 个备用一次性流量包或第二条入口更为稳妥。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const priceEl = document.getElementById('filter-price') as HTMLSelectElement | null;
+  const lineEl = document.getElementById('filter-line') as HTMLSelectElement | null;
+  const trafficEl = document.getElementById('filter-traffic') as HTMLSelectElement | null;
+  const protoEl = document.getElementById('filter-protocol') as HTMLSelectElement | null;
+  const unlimitedEl = document.getElementById('filter-unlimited') as HTMLInputElement | null;
+  const resetBtn = document.getElementById('filter-reset');
+  const statusEl = document.getElementById('filter-status');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#airport-cards-list .airport-card'));
+
+  function applyFilter() {
+    const maxPrice = priceEl?.value === 'all' ? Infinity : Number(priceEl?.value || Infinity);
+    const line = lineEl?.value || 'all';
+    const minTraffic = Number(trafficEl?.value || 0);
+    const proto = protoEl?.value || 'all';
+    const onlyUnlimited = Boolean(unlimitedEl?.checked);
+
+    let visible = 0;
+    for (const card of cards) {
+      const cPrice = Number(card.dataset.price || 999);
+      const cLine = card.dataset.line || '';
+      const cTraffic = Number(card.dataset.traffic || 0);
+      const cProtos = (card.dataset.protocols || '').split(',');
+      const cUnlimited = card.dataset.unlimited === 'true';
+
+      const match =
+        cPrice <= maxPrice &&
+        (line === 'all' || cLine === line) &&
+        cTraffic >= minTraffic &&
+        (proto === 'all' || cProtos.includes(proto)) &&
+        (!onlyUnlimited || cUnlimited);
+
+      card.style.display = match ? 'flex' : 'none';
+      if (match) visible++;
+    }
+
+    if (statusEl) {
+      statusEl.textContent = `当前筛选结果：共匹配 ${visible} / ${cards.length} 家品牌`;
+    }
+  }
+
+  [priceEl, lineEl, trafficEl, protoEl, unlimitedEl].forEach((el) => {
+    el?.addEventListener('change', applyFilter);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (priceEl) priceEl.value = 'all';
+    if (lineEl) lineEl.value = 'all';
+    if (trafficEl) trafficEl.value = '0';
+    if (protoEl) protoEl.value = 'all';
+    if (unlimitedEl) unlimitedEl.checked = false;
+    applyFilter();
+  });
+</script>
+
+<style>
+  .page-banner {
+    padding-block: clamp(36px, 5vw, 60px);
+    background: radial-gradient(circle at 80% 20%, rgba(117, 101, 217, 0.25), transparent 55%);
+    border-bottom: 1px solid rgba(117, 101, 217, 0.22);
+  }
+
+  .page-banner h1 {
+    font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+    margin: 14px 0 12px;
+  }
+
+  .banner-desc {
+    max-width: 66ch;
+    color: #CBD3EC;
+    margin: 0;
+  }
+
+  .filter-bar {
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 155px;
+    flex: 1;
+  }
+
+  .filter-group label {
+    font-size: 0.78rem;
+    color: #9DA9CE;
+    font-weight: 600;
+  }
+
+  .filter-group select {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #10162B;
+    color: #F5F4FA;
+    border: 1px solid rgba(117, 101, 217, 0.35);
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+
+  .filter-check {
+    justify-content: flex-end;
+  }
+
+  .checkbox-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(117, 101, 217, 0.16);
+    border: 1px solid rgba(117, 101, 217, 0.3);
+    cursor: pointer;
+    color: #F5F4FA !important;
+    font-size: 0.86rem !important;
+  }
+
+  .filter-status {
+    margin: 0 0 22px;
+    color: #63D5D0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .airports-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .table-shell {
+    padding: 8px;
+    overflow-x: auto;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 960px;
+    font-size: 0.86rem;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(117, 101, 217, 0.16);
+  }
+
+  .compare-table th {
+    color: #63D5D0;
+  }
+
+  .featured-row {
+    background: rgba(232, 201, 138, 0.08);
+  }
+
+  .brand-cell-link {
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .brand-cell-link:hover {
+    color: #63D5D0;
+  }
+
+  .note-cell {
+    color: #B9C2DF;
+    font-size: 0.8rem;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .caution-box {
+    padding: clamp(22px, 3.5vw, 34px);
+  }
+
+  .caution-box h2 {
+    margin-top: 0;
+  }
+
+  .caution-box ul {
+    margin: 0;
+    padding-left: 1.3em;
+    color: #CBD3EC;
+  }
+
+  .caution-box li {
+    margin-block: 8px;
+  }
+
+  @media (max-width: 1024px) {
+    .airports-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .airports-grid {
+      grid-template-columns: 1fr;
+    }
+    .filter-group {
+      min-width: 100%;
+    }
+  }
+</style>

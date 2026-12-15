@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="神行加速 品牌徽标">
+  <defs>
+    <linearGradient id="g" x1="16" y1="16" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#7565D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#10162B"/>
+  <rect x="3" y="3" width="114" height="114" rx="25" stroke="url(#g)" stroke-width="1.5" stroke-opacity="0.45"/>
+  <path d="M22 46 Q60 20 98 46 Q74 68 60 94 Q46 68 22 46 Z" fill="url(#g)" fill-opacity="0.18" stroke="url(#g)" stroke-width="2.6"/>
+  <text x="60" y="65" text-anchor="middle" fill="#F5F4FA" font-family="'Inter', 'PingFang SC', sans-serif" font-size="24" font-weight="800" letter-spacing="1">SX</text>
+  <text x="60" y="109" text-anchor="middle" fill="#A5F3FC" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8">神行加速</text>
+</svg>
