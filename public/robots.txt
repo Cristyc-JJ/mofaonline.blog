@@ -4,5 +4,7 @@ Disallow: /search/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /search/
 
+Sitemap: https://mofaonline.blog/sitemap.xml
 Sitemap: https://mofaonline.blog/sitemap-index.xml
